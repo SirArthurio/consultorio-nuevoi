@@ -1,0 +1,27 @@
+<div
+  *ngIf="show"
+  class="fixed inset-0 z-50 flex flex-col items-center justify-center backdrop-blur-md bg-black/30"
+>
+  <div
+    class="flex flex-col items-center justify-center gap-4 bg-white/10 dark:bg-black/30 rounded-2xl p-8 shadow-2xl"
+  >
+    <!-- Imagen opcional -->
+    <img
+      *ngIf="imageSrc"
+      [src]="imageSrc"
+      alt="Logo"
+      class="w-20 h-20 object-contain animate-pulse"
+    />
+
+    <!-- Spinner PrimeNG -->
+    <p-progressSpinner
+      strokeWidth="4"
+      styleClass="!w-12 !h-12 text-primary"
+    ></p-progressSpinner>
+
+    <!-- Texto -->
+    <p class="text-primary font-semibold text-lg tracking-wide mt-2">
+      {{ message }}
+    </p>
+  </div>
+</div>

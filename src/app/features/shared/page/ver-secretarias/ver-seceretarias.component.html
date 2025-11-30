@@ -1,0 +1,8 @@
+<app-table
+  [data]="{
+    datos: this.obtenerSecretarias.data()?.data?.page || [],
+    url: 'common/secretaria/crear-secretaria'
+  }"
+  [totalPages]="this.totalPages()"
+  [isLoading]="this.obtenerSecretarias.isLoading()"
+/>

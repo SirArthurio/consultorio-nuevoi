@@ -1,0 +1,75 @@
+<div>
+  <div class="loginPage flex">
+    <p-toast />
+
+    <div class="container flex">
+      <div class="videoDiv">
+        <video
+          #loginVideo
+          src="assets/video/login.mp4"
+          autoplay
+          loop
+          playsinline
+        ></video>
+
+        <!-- <div class="textDiv">
+          <h1 class="title">CONSULTORIO</h1>
+        </div> -->
+      </div>
+
+      <div class="formDiv flex">
+        <div class="headerDiv">
+          <img src="../../../assets/images/Logo.png" alt="Logo img" />
+        </div>
+
+        <form
+          action=""
+          class="form grid"
+          [formGroup]="FormLogin"
+          (ngSubmit)="onsubmit()"
+        >
+          <div class="inputDiv">
+            <label htmlFor="username"> Email </label>
+            <div class="input flex">
+              <input
+                placeholder="Ingrese su email"
+                type="email"
+                formControlName="email"
+              />
+            </div>
+          </div>
+
+          <div class="inputDiv">
+            <label htmlFor="password"> Contraseña </label>
+            <div class="input flex">
+              <input
+                placeholder="Ingrese su contraseña"
+                type="password"
+                formControlName="password"
+              />
+            </div>
+          </div>
+
+          <button type="submit" class="btn flex">
+            @if (!isLoading()) {
+            <span> Login </span>
+
+            }@else {
+            <!-- <app-spinner /> -->
+            }
+          </button>
+
+          <span class="">
+            Olvidaste tu contraseña?
+            <a
+              [routerLink]="['/forgot']"
+              routerLinkActive="router-link-active"
+              class="hover:text-blue-600 hover:cursor-pointer"
+              >Click aqui!</a
+            >
+          </span>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

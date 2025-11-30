@@ -1,0 +1,37 @@
+<div [formGroup]="form" class="p-fluid p-formgrid p-grid">
+  <div class="p-field p-col-12 p-md-4">
+    <div class="p-field-checkbox">
+      <p-checkbox
+        inputId="psychologyEvaluation"
+        formControlName="psychologyEvaluation"
+        [binary]="true"
+      ></p-checkbox>
+      <label for="psychologyEvaluation">Evaluación Psicología</label>
+      <app-ha-cambiado [form]="form" [campo]="'psychologyEvaluation'" />
+    </div>
+  </div>
+
+  <div class="p-field p-col-12 p-md-4">
+    <div class="p-field-checkbox">
+      <p-checkbox
+        inputId="nutritionEvaluation"
+        formControlName="nutritionEvaluation"
+        [binary]="true"
+      ></p-checkbox>
+      <label for="nutritionEvaluation">Evaluación Nutrición</label>
+      <app-ha-cambiado [form]="form" [campo]="'nutritionEvaluation'" />
+    </div>
+  </div>
+
+  <div class="p-field p-col-12 p-md-4">
+    <div class="p-field-checkbox">
+      <p-checkbox
+        inputId="dentistryEvaluation"
+        formControlName="dentistryEvaluation"
+        [binary]="true"
+      ></p-checkbox>
+      <label for="dentistryEvaluation">Evaluación Odontología</label>
+      <app-ha-cambiado [form]="form" [campo]="'dentistryEvaluation'" />
+    </div>
+  </div>
+</div>

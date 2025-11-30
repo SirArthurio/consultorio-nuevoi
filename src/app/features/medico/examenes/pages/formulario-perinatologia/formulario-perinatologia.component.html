@@ -1,0 +1,243 @@
+<p-toast></p-toast>
+<p-confirmDialog></p-confirmDialog>
+
+<div class="surface-ground px-4 py-5 md:px-6 lg:px-8">
+  <div class="text-center mb-5">
+    <div class="text-900 font-bold text-5xl mb-3">Registro Evolución</div>
+    <div class="text-700 text-xl">
+      Complete el formulario con los datos del paciente
+    </div>
+  </div>
+
+  <div class="surface-card shadow-2 border-round">
+    <div class="card">
+      <datos-paciente></datos-paciente>
+    </div>
+    <div class="card">
+      <div [formGroup]="form" class="p-4">
+        <div class="grid">
+          <div class="col-12 md:col-6">
+            <div class="field">
+              <label
+                for="evolutionRecordNumber"
+                class="block text-900 font-medium mb-2"
+              >
+                Número de Registro de Evolución
+              </label>
+              <input
+                id="evolutionRecordNumber"
+                type="number"
+                pInputText
+                formControlName="evolutionRecordNumber"
+                placeholder="0"
+                class="w-full"
+                [readonly]="true"
+              />
+            </div>
+          </div>
+
+          <!-- Motivo de Consulta -->
+          <div class="col-12 md:col-6">
+            <div class="field">
+              <label
+                for="consultationReason"
+                class="block text-900 font-medium mb-2"
+              >
+                Motivo de Consulta
+              </label>
+              <input
+                id="consultationReason"
+                type="text"
+                pInputText
+                formControlName="consultationReason"
+                placeholder="Ingrese el motivo de consulta"
+                class="w-full"
+                [class.ng-invalid]="
+                  form.get('consultationReason')?.invalid &&
+                  form.get('consultationReason')?.touched
+                "
+              />
+            </div>
+          </div>
+
+          <div class="col-12" formGroupName="generalCondition">
+            <div class="field">
+              <label class="block text-900 font-medium mb-2">
+                Condición General
+              </label>
+
+              <p-select
+                [options]="generalCondition()"
+                optionValue="generalCondition"
+                optionLabel="name"
+                placeholder="Seleciona una condicion"
+              />
+            </div>
+          </div>
+
+          <!-- Cardiopulmonar -->
+          <div class="col-12 md:col-6">
+            <div class="field">
+              <label
+                for="cardioPulmonary"
+                class="block text-900 font-medium mb-2"
+              >
+                Cardiopulmonar
+              </label>
+              <textarea
+                id="cardioPulmonary"
+                pTextarea
+                formControlName="cardioPulmonary"
+                rows="3"
+                [autoResize]="true"
+                placeholder="Descripción cardiopulmonar..."
+                class="w-full"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Abdomen -->
+          <div class="col-12 md:col-6">
+            <div class="field">
+              <label for="abdomen" class="block text-900 font-medium mb-2">
+                Abdomen
+              </label>
+              <textarea
+                id="abdomen"
+                pTextarea
+                formControlName="abdomen"
+                rows="3"
+                [autoResize]="true"
+                placeholder="Descripción del abdomen..."
+                class="w-full"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Genitales -->
+          <div class="col-12 md:col-6">
+            <div class="field">
+              <label for="genitals" class="block text-900 font-medium mb-2">
+                Genitales
+              </label>
+              <textarea
+                id="genitals"
+                pTextarea
+                formControlName="genitals"
+                rows="3"
+                [autoResize]="true"
+                placeholder="Descripción de genitales..."
+                class="w-full"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Sistema Nervioso Central -->
+          <div class="col-12 md:col-6">
+            <div class="field">
+              <label
+                for="centralNervousSystem"
+                class="block text-900 font-medium mb-2"
+              >
+                Sistema Nervioso Central
+              </label>
+              <textarea
+                id="centralNervousSystem"
+                pTextarea
+                formControlName="centralNervousSystem"
+                rows="3"
+                [autoResize]="true"
+                placeholder="Descripción del sistema nervioso central..."
+                class="w-full"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Extremidades -->
+          <div class="col-12">
+            <div class="field">
+              <label for="extremities" class="block text-900 font-medium mb-2">
+                Extremidades
+              </label>
+              <textarea
+                id="extremities"
+                pTextarea
+                formControlName="extremities"
+                rows="3"
+                [autoResize]="true"
+                placeholder="Descripción de extremidades..."
+                class="w-full"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Análisis -->
+          <div class="col-12">
+            <div class="field">
+              <label for="analysis" class="block text-900 font-medium mb-2">
+                Análisis
+              </label>
+              <textarea
+                id="analysis"
+                pTextarea
+                formControlName="analysis"
+                rows="4"
+                [autoResize]="true"
+                placeholder="Análisis médico..."
+                class="w-full"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <div class="field">
+              <label for="medicalPlan" class="block text-900 font-medium mb-2">
+                Plan Médico
+              </label>
+              <textarea
+                id="medicalPlan"
+                pTextarea
+                formControlName="medicalPlan"
+                rows="4"
+                [autoResize]="true"
+                placeholder="Plan médico a seguir..."
+                class="w-full"
+              ></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <app-antecedentes
+        [esRequerido]="this.solicitarDatos()"
+        (enviarData)="this.datosAntecedentes($event)"
+      />
+    </div>
+    <div class="card">
+      <app-signos-vitales
+        [esRequerido]="this.solicitarDatos()"
+        (enviarData)="this.datosSignosVitales($event)"
+      />
+    </div>
+    <div class="card">
+      <app-evaluaciones
+        [esRequerido]="this.solicitarDatos()"
+        (enviarData)="this.datosSignosVitales($event)"
+      />
+    </div>
+    <div class="card">
+      <app-diagnostico
+        [esRequerido]="this.solicitarDatos()"
+        (enviarData)="this.datosSignosVitales($event)"
+      />
+    </div>
+
+    <div
+      *ngIf="isLoading()"
+      class="flex justify-content-center align-items-center p-8"
+    >
+      <p-progressSpinner></p-progressSpinner>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,21 @@
+<div class="card-inner">
+  <div class="card-front">
+    <div class="card-image">
+      <img [src]="item().image" [alt]="item().title" />
+      <div class="card-overlay">
+        <div class="card-category">
+          {{ item().category | titlecase }}
+        </div>
+      </div>
+    </div>
+    <div class="card-content">
+      <h3 class="card-title">{{ item().title }}</h3>
+      <p class="card-description">{{ item().description }}</p>
+      <div class="card-features">
+        <span *ngFor="let feature of item().features" class="feature-tag">
+          {{ feature }}
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

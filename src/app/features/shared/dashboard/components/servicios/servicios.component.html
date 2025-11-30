@@ -1,0 +1,49 @@
+<!-- Sección de Servicios Compacta -->
+
+<div
+  class="card w-full border border-surface-100/30 rounded-3xl shadow-lg shadow-primary backdrop-blur-md p-8 animate-fadeinup justify-center items-center"
+>
+  <!-- Encabezado -->
+  <div class="text-center mb-8">
+    <h2 class="text-3xl font-bold mb-2">Servicios Médicos Especializados</h2>
+    <p class="text-base max-w-2xl mx-auto">
+      Atención médica de calidad con tecnología de vanguardia y profesionales
+      altamente capacitados.
+    </p>
+  </div>
+
+  <!-- Botones de navegación -->
+  <div class="flex flex-wrap justify-center gap-3 mb-10">
+    @for (section of serviceSections; track section.id) {
+    <button
+      (click)="setActiveSection(section.id)"
+      [ngClass]="{
+        'bg-primary-500  shadow-md shadow-primary-500/30 scale-105':
+          activeSection === section.id,
+        'bg-surface-100/70  hover:bg-surface-200/80':
+          activeSection !== section.id
+      }"
+      class="px-4 py-2 rounded-full font-medium backdrop-blur-md transition-all duration-300 text-sm md:text-base"
+    >
+      {{ section.title }}
+    </button>
+    }
+  </div>
+
+  <!-- Servicios -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    @for (section of serviceSections; track section.id) { @if (section.id ===
+    activeSection) { @for (service of section.services; track service.id) {
+    <div
+      class="group bg-surface-card/70 border border-surface-100/30 rounded-2xl p-5 text-center shadow-md hover:shadow-primary-400/20 hover:scale-105 transition-all duration-300"
+    >
+      <h4 class="text-lg font-semibold mb-1">
+        {{ service.title }}
+      </h4>
+      <p class="text-surface-500 text-sm leading-relaxed">
+        {{ service.description }}
+      </p>
+    </div>
+    } } }
+  </div>
+</div>

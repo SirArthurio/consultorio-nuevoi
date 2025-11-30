@@ -1,0 +1,5 @@
+nav a.active {
+  color: var(--primary-color);
+  border-bottom: 2px solid var(--primary-color);
+  transition: all 0.3s;
+}

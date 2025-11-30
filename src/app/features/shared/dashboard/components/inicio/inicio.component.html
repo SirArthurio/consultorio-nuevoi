@@ -1,0 +1,26 @@
+<div
+  class="relative w-full h-[650px] flex justify-center items-center rounded-xl overflow-hidden bg-cover bg-center"
+  style="
+    background-image: url('assets/image/shared/instalaciones/consultorio4.png');
+  "
+>
+  <!-- Capa de desenfoque estilo glass -->
+  <div
+    class="absolute inset-0 bg-white/10 backdrop-blur-md rounded-xl border border-white/20 shadow-lg"
+  ></div>
+
+  <!-- Video sobre el fondo con efecto glass -->
+  <div
+    class="relative z-10 w-11/12 md:w-3/4 lg:w-1/2 rounded-xl overflow-hidden shadow-2xl"
+  >
+    <video
+      class="h-full object-fill object-top rounded-xl"
+      #introVideo
+      src="assets/video/introduccion.mp4"
+      autoplay
+      muted
+      playsinline
+      controls
+    ></video>
+  </div>
+</div>

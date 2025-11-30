@@ -1,0 +1,52 @@
+<section class="facilities-carousel-section">
+  <div class="carousel-container">
+    <div class="carousel-wrapper">
+      <div
+        class="carousel-track"
+        [style.transform]="'translateX(' + -currentSlide * slideWidth + '%)'"
+      >
+        <div
+          *ngFor="let item of items(); let i = index"
+          class="carousel-card"
+          [class.active]="i === currentSlide"
+          [class.next]="i === (currentSlide + 1) % items().length"
+          [class.prev]="
+            i === (currentSlide - 1 + items().length) % items().length
+          "
+        >
+          <ng-container
+            *ngComponentOutlet="component(); inputs: { item: item, text: text }"
+          >
+          </ng-container>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Arrows -->
+    @if(navigationArrows()){
+    <button class="carousel-nav prev" (click)="previousSlide()">
+      <span>‹</span>
+    </button>
+    <button class="carousel-nav next" (click)="nextSlide()">
+      <span>›</span>
+    </button>
+    }
+
+    <!-- Dots Indicator -->
+    <div class="carousel-dots">
+      <button
+        *ngFor="let item of items(); let i = index"
+        class="dot"
+        [class.active]="i === currentSlide"
+        (click)="goToSlide(i)"
+      ></button>
+    </div>
+
+    <!-- Progress Bar -->
+    @if (progressBar()) {
+    <div class="progress-container">
+      <div class="progress-bar" [style.width]="progressWidth + '%'"></div>
+    </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,46 @@
+/* ✨ Animación de entrada suave */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out;
+}
+
+/* ✨ Label */
+label {
+  color: var(--p-primary-color);
+}
+
+/* ✨ Botón glass animado */
+button {
+  position: relative;
+  overflow: hidden;
+}
+button::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  transform: rotate(45deg);
+  transition: 0.7s;
+  opacity: 0;
+}
+button:hover::before {
+  opacity: 1;
+  left: 100%;
+}

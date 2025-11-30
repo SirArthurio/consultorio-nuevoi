@@ -1,0 +1,256 @@
+<div class="surface-card p-4 shadow-2 border-round">
+  <div
+    class="flex align-items-center gap-3 mb-4 pb-3 border-bottom-1 surface-border"
+  >
+    <div
+      class="border-circle w-3rem h-3rem flex align-items-center justify-content-center"
+    >
+      <i class="pi pi-heart-fill text-xl"></i>
+    </div>
+    <div class="flex-1">
+      <div class="text-900 font-bold text-xl">Antecedentes Médicos</div>
+      <div class="text-600 text-sm">Información clínica del paciente</div>
+    </div>
+    <p-tag
+      severity="warning"
+      value="Médico"
+      icon="pi pi-file-edit"
+      [rounded]="true"
+    ></p-tag>
+  </div>
+
+  <form [formGroup]="form">
+    <div class="grid grid-cols-1 md:grid-cols-2">
+      <div class="field col-12 md:col-6">
+        <label for="currentIllness" class="block text-900 font-medium mb-2">
+          <i class="pi pi-exclamation-circle mr-2"></i>Enfermedad actual
+        </label>
+        <input
+          id="currentIllness"
+          pInputText
+          formControlName="currentIllness"
+          class="w-full"
+          placeholder="Ingrese la enfermedad actual"
+        />
+        <app-ha-cambiado [form]="form" [campo]="'currentIllness'" />
+      </div>
+
+      <!-- Patología -->
+      <div class="field col-12 md:col-6">
+        <label for="pathology" class="block text-900 font-medium mb-2">
+          <i class="pi pi-file-medical mr-2"></i>Patología
+        </label>
+        <input
+          id="pathology"
+          pInputText
+          formControlName="pathology"
+          class="w-full"
+          placeholder="Ingrese patología"
+          autoResize
+        />
+        <app-ha-cambiado [form]="form" [campo]="'pathology'" />
+      </div>
+
+      <div class="field col-12 md:col-6">
+        <label for="allergy" class="block text-900 font-medium mb-2">
+          <i class="pi pi-flag mr-2"></i>Alergias
+        </label>
+        <input
+          id="allergy"
+          pInputText
+          formControlName="allergy"
+          class="w-full"
+          placeholder="Especifique alergias"
+        />
+        <app-ha-cambiado [form]="form" [campo]="'allergy'" />
+      </div>
+
+      <!-- Toxinas -->
+      <div class="field col-12 md:col-6">
+        <label for="toxin" class="block text-900 font-medium mb-2">
+          <i class="pi pi-shield mr-2"></i>Toxinas
+        </label>
+        <input
+          id="toxin"
+          pInputText
+          formControlName="toxin"
+          class="w-full"
+          placeholder="Especifique toxinas"
+        />
+        <app-ha-cambiado [form]="form" [campo]="'toxin'" />
+      </div>
+
+      <!-- Fuma -->
+      <div class="field col-12 md:col-4">
+        <label for="smoke" class="block text-900 font-medium mb-2">
+          <i class="pi pi-ban mr-2"></i>Fuma
+        </label>
+        <div class="flex align-items-center">
+          <p-checkbox
+            inputId="smoke"
+            formControlName="smoke"
+            [binary]="true"
+            styleClass="mr-2"
+          ></p-checkbox>
+          <label for="smoke" class="ml-2 mb-0 cursor-pointer"
+            >¿El paciente fuma?</label
+          >
+        </div>
+        <app-ha-cambiado [form]="form" [campo]="'smoke'" />
+      </div>
+
+      <!-- Hospitalizado -->
+      <div class="field col-12 md:col-4">
+        <label for="hospitalized" class="block text-900 font-medium mb-2">
+          <i class="pi pi-home mr-2"></i>Hospitalizado
+        </label>
+        <div class="flex align-items-center">
+          <p-checkbox
+            inputId="hospitalized"
+            formControlName="hospitalized"
+            [binary]="true"
+            styleClass="mr-2"
+          ></p-checkbox>
+          <label for="hospitalized" class="ml-2 mb-0 cursor-pointer"
+            >¿Ha sido hospitalizado?</label
+          >
+        </div>
+        <app-ha-cambiado [form]="form" [campo]="'hospitalized'" />
+      </div>
+
+      <!-- Embarazo planeado -->
+      <div class="field col-12 md:col-4">
+        <label for="plannedPregnancy" class="block text-900 font-medium mb-2">
+          <i class="pi pi-calendar-plus mr-2"></i>Embarazo planeado
+        </label>
+        <div class="flex align-items-center">
+          <p-checkbox
+            inputId="plannedPregnancy"
+            formControlName="plannedPregnancy"
+            [binary]="true"
+            styleClass="mr-2"
+          ></p-checkbox>
+          <label for="plannedPregnancy" class="ml-2 mb-0 cursor-pointer"
+            >¿Fue planeado?</label
+          >
+        </div>
+        <app-ha-cambiado [form]="form" [campo]="'plannedPregnancy'" />
+      </div>
+
+      <!-- Antecedentes quirúrgicos -->
+      <div class="field col-12 md:col-6">
+        <label for="surgical" class="block text-900 font-medium mb-2">
+          <i class="pi pi-wrench mr-2"></i>Antecedentes quirúrgicos
+        </label>
+        <textarea
+          id="surgical"
+          rows="3"
+          pInputTextarea
+          formControlName="surgical"
+          class="w-full"
+          [autoResize]="true"
+          placeholder="Describa intervenciones quirúrgicas previas"
+        ></textarea>
+        <app-ha-cambiado [form]="form" [campo]="'surgical'" />
+      </div>
+
+      <!-- Antecedentes familiares -->
+      <div class="field col-12 md:col-6">
+        <label for="familyHistory" class="block text-900 font-medium mb-2">
+          <i class="pi pi-users mr-2"></i>Antecedentes familiares
+        </label>
+        <textarea
+          id="familyHistory"
+          rows="3"
+          pInputTextarea
+          formControlName="familyHistory"
+          class="w-full"
+          [autoResize]="true"
+          placeholder="Describa los antecedentes familiares relevantes"
+        ></textarea>
+        <app-ha-cambiado [form]="form" [campo]="'familyHistory'" />
+      </div>
+
+      <!-- Menarquia (edad) -->
+      <div class="field col-12 md:col-4">
+        <label for="menarche" class="block text-900 font-medium mb-2">
+          <i class="pi pi-hashtag mr-2"></i>Menarquia (edad)
+        </label>
+        <p-inputNumber
+          inputId="menarche"
+          formControlName="menarche"
+          [showButtons]="true"
+          [min]="8"
+          [max]="20"
+          placeholder="Edad de primera menstruación"
+          styleClass="w-full"
+        ></p-inputNumber>
+        <app-ha-cambiado [form]="form" [campo]="'menarche'" />
+      </div>
+
+      <!-- Ciclos menstruales -->
+      <div class="field col-12 md:col-4">
+        <label for="mestrualCycles" class="block text-900 font-medium mb-2">
+          <i class="pi pi-calendar mr-2"></i>Ciclos menstruales
+        </label>
+        <input
+          id="mestrualCycles"
+          pInputText
+          formControlName="mestrualCycles"
+          class="w-full"
+          placeholder="Ej: 28 días, regular"
+        />
+        <app-ha-cambiado [form]="form" [campo]="'mestrualCycles'" />
+      </div>
+
+      <!-- Planificación familiar -->
+      <div class="field col-12 md:col-4">
+        <label for="planning" class="block text-900 font-medium mb-2">
+          <i class="pi pi-shield mr-2"></i>Planificación familiar
+        </label>
+        <input
+          id="planning"
+          pInputText
+          formControlName="planning"
+          class="w-full"
+          placeholder="Método anticonceptivo utilizado"
+        />
+        <app-ha-cambiado [form]="form" [campo]="'planning'" />
+      </div>
+
+      <!-- Vacunas -->
+      <div class="field col-12 md:col-6">
+        <label for="vaccines" class="block text-900 font-medium mb-2">
+          <i class="pi pi-check-circle mr-2"></i>Vacunas
+        </label>
+        <textarea
+          id="vaccines"
+          rows="3"
+          pInputTextarea
+          formControlName="vaccines"
+          class="w-full"
+          [autoResize]="true"
+          placeholder="Liste las vacunas recibidas"
+        ></textarea>
+        <app-ha-cambiado [form]="form" [campo]="'vaccines'" />
+      </div>
+
+      <!-- Antecedentes obstétricos -->
+      <div class="field col-12 md:col-6">
+        <label for="obstetric" class="block text-900 font-medium mb-2">
+          <i class="pi pi-heart mr-2"></i>Antecedentes obstétricos
+        </label>
+        <textarea
+          id="obstetric"
+          rows="3"
+          pInputTextarea
+          formControlName="obstetric"
+          class="w-full"
+          placeholder="Describa embarazos, partos, cesáreas, abortos"
+          [autoResize]="true"
+        ></textarea>
+        <app-ha-cambiado [form]="form" [campo]="'obstetric'" />
+      </div>
+    </div>
+  </form>
+</div>

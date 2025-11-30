@@ -1,0 +1,49 @@
+<!-- Header sticky con efecto glass -->
+<div class="flex flex-col items-center gap-60">
+  <section
+    id="inicio"
+    class="h-[650px] w-full rounded-2xl"
+    pAnimateOnScroll
+    enterClass="animate-enter fade-in-10 slide-in-from-b-12 animate-duration-1000"
+    leaveClass="animate-leave fade-out-0"
+  >
+    <app-inicio />
+  </section>
+</div>
+<div
+  class="sticky top-[60px] z-50 w-[full] rounded-2xl border border-white/30 bg-white/40 shadow-primary shadow-lg backdrop-blur-md backdrop-saturate-150 transition-all duration-500"
+>
+  <app-header-dashboard />
+</div>
+
+<div class="md:px-40 pt-4 flex flex-col items-center gap-20">
+  <section
+    id="instalaciones"
+    class="h-[100vh] w-full bg-gray-100 rounded-2xl"
+    pAnimateOnScroll
+    enterClass="animate-enter fade-in-10 slide-in-from-b-12 animate-duration-1000"
+    leaveClass="animate-leave fade-out-0"
+  >
+    <app-nuestras-instalaciones />
+  </section>
+
+  <section id="nosotros" class="card shadow-lg shadow-primary">
+    <app-sobre-nosotros
+      pAnimateOnScroll
+      enterClass="animate-enter fade-in-10 slide-in-from-b-8 animate-duration-1000"
+      leaveClass="animate-leave fade-out-0"
+    />
+  </section>
+
+  <section id="servicios">
+    <app-servicios
+      pAnimateOnScroll
+      enterClass="animate-enter fade-in-10 slide-in-from-b-8 animate-duration-1000"
+      leaveClass="animate-leave fade-out-0"
+    />
+  </section>
+
+  <section id="contacto">
+    <app-contacto class=" " />
+  </section>
+</div>

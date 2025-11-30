@@ -1,0 +1,25 @@
+<div>
+  <div *ngIf="haCambiado(this.campo())" class="absolute -top-2 -right-1">
+    <span
+      class="bg-orange-500 text-white text-xs px-2 py-1 rounded-full shadow-md"
+    >
+      Modificado
+    </span>
+  </div>
+  <p *ngIf="isFieldInvalid(this.campo())" class="mt-1 text-sm text-red-600">
+    {{ getErrorMessage() }}
+  </p>
+  <p
+    *ngIf="haCambiado(this.campo()) && !isFieldInvalid(this.campo())"
+    class="mt-1 text-xs text-orange-600 italic"
+  >
+    Valor original: "{{ this.valorOriginal() }}"
+    <button
+      (click)="revertirCambio(this.campo())"
+      class="text-xs text-orange-600 hover:text-orange-800 flex items-center"
+      type="button"
+    >
+      Revertir al original
+    </button>
+  </p>
+</div>

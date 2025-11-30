@@ -1,0 +1,131 @@
+<div class="card w-full px-6 md:px-16 py-12 shadow-lg shadow-primary">
+  <!-- Header -->
+  <div class="text-center mb-12">
+    <h2 class="text-3xl font-bold mb-2">Contacto</h2>
+    <p class="">Agenda tu cita con nuestros especialistas</p>
+  </div>
+
+  <div class="grid grid-cols-2 p-nogutter p-gap-6">
+    <div class=" ">
+      <div class="card w-full block p-6">
+        <div class="flex items-center mb-6">
+          <i class="pi pi-phone text-2xl mr-3"></i>
+          <h3 class="text-xl font-semibold">Agendamiento por cita previa</h3>
+        </div>
+
+        <div class="space-y-5">
+          <div class="flex items-center">
+            <i class="pi pi-phone text-xl mr-3"></i>
+            <div>
+              <p class="text-sm">Teléfono</p>
+              <p-button
+                label="{{ contactInfo().phone }}"
+                (onClick)="callPhone()"
+                styleClass="p-button-text text-blue-500 p-0"
+              ></p-button>
+            </div>
+          </div>
+
+          <div class="flex items-center" *ngIf="contactInfo().email">
+            <i class="pi pi-envelope text-xl text-primary-500 mr-3"></i>
+            <div>
+              <p class="text-sm">Email</p>
+              <p-button
+                label="{{ contactInfo().email }}"
+                (onClick)="sendEmail()"
+                styleClass="p-button-text text-blue-500"
+              ></p-button>
+            </div>
+          </div>
+
+          <div class="flex items-start" *ngIf="contactInfo().address">
+            <i class="pi pi-map-marker text-xl text-primary-500 mr-3"></i>
+            <div>
+              <p class="text-sm">Dirección</p>
+              <p class="">{{ contactInfo().address }}</p>
+            </div>
+          </div>
+
+          <div class="flex items-start" *ngIf="contactInfo().hours">
+            <i class="pi pi-clock text-xl text-primary-500 mr-3"></i>
+            <div>
+              <p class="text-sm">Horarios</p>
+              <ul class="">
+                <li *ngFor="let hour of contactInfo().hours">{{ hour }}</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="flex space-x-3 mt-6">
+          <p-button
+            label="Llamar ahora"
+            icon="pi pi-phone"
+            (onClick)="callPhone()"
+            styleClass="p-button-primary w-full"
+          ></p-button>
+          <p-button
+            label="WhatsApp"
+            icon="pi pi-whatsapp"
+            (onClick)="openWhatsApp()"
+            styleClass="p-button-success w-full"
+          ></p-button>
+        </div>
+
+        <!-- Redes sociales -->
+        <div class="border-t mt-6 pt-4">
+          <p class="text-sm mb-2">Síguenos en:</p>
+          <div class="flex flex-wrap gap-3">
+            <a
+              *ngFor="let social of socialLinks"
+              [href]="social.url"
+              target="_blank"
+              class="flex items-center space-x-2 hover:text-primary-500 transition"
+            >
+              <i [class]="'pi ' + social.icon"></i>
+              <span>{{ social.name }}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card w-full p-6">
+      <div class="map-card">
+        <div class="map-header mb-4">
+          <h3 class="map-title text-xl font-semibold">¿Cómo llegar?</h3>
+          <p class="map-subtitle">Encuentra nuestra ubicación</p>
+        </div>
+
+        <!-- Imagen de mapa OpenStreetMap -->
+        <div class="map-container rounded-lg overflow-hidden shadow-lg">
+          <a
+            [href]="googleMapsDirectionsUrl()"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="map-link block hover:opacity-90 transition"
+          >
+            <img
+              [src]="mapImageUrl()"
+              alt="Ubicación en Google Maps"
+              class="map-image w-full rounded-lg"
+            />
+          </a>
+        </div>
+
+        <!-- Botón -->
+        <div class="map-footer text-center mt-4">
+          <a
+            [href]="googleMapsDirectionsUrl()"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="directions-btn inline-flex items-center gap-2 px-4 py-2 bg-primary-500 text-white rounded-lg hover:bg-surface-600 transition"
+          >
+            <i class="pi pi-map"></i>
+            Ver direcciones
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

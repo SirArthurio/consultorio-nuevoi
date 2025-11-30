@@ -1,0 +1,721 @@
+<div class="min-h-screen bg-gradient-to-br from-blue-50 to-cyan-50">
+  <!-- Loading State -->
+  <div
+    *ngIf="isloading && !noShow"
+    class="h-screen w-full flex items-center justify-center"
+  >
+    <app-spinner class="h-16 w-16 text-blue-600" />
+  </div>
+  <div *ngIf="noShow && isloading">
+    <h2>No hay Paciente que mostrar :C</h2>
+  </div>
+
+  <!-- Main Content -->
+  <div *ngIf="!isloading" class="container mx-auto py-6 px-4">
+    <div class="grid grid-cols-1 lg:grid-cols-6 gap-6">
+      <section
+        class="lg:col-span-1 bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100"
+      >
+        <div class="p-4 bg-gradient-to-r from-blue-600 to-blue-500">
+          <h2 class="font-semibold text-white">Historial</h2>
+        </div>
+
+        <div class="p-3">
+          <div class="space-y-2 max-h-[calc(100vh-300px)] overflow-y-auto pr-1">
+            <button
+              *ngIf="!creatingEvo"
+              (click)="nuevoRegistroMedico()"
+              class="w-full py-3 px-4 bg-gradient-to-r from-green-600 to-green-500 hover:from-green-700 hover:to-green-600 text-white font-medium rounded-lg shadow-sm transition-all duration-200 flex items-center justify-center gap-2"
+            >
+              <mat-icon class="text-lg">add</mat-icon>
+              Crear Nuevo Registro Medico
+            </button>
+            <div
+              *ngIf="creatingEvo"
+              (click)="enviarNuevo(creatingEvo)"
+              class="p-3 rounded-lg transition-all duration-200 cursor-pointer flex items-center"
+              [ngClass]="{
+                'bg-red-500 text-white shadow-md': selectedId === null,
+                'bg-red-50 text-red-800 hover:bg-red-100': selectedId !== null
+              }"
+            >
+              <div class="flex-1">
+                <div class="font-medium">En creacion...</div>
+              </div>
+              <div class="h-2 w-2 rounded-full bg-white"></div>
+            </div>
+            <ng-container>
+              <div
+                *ngFor="let item of minimalEvolutions$"
+                class="p-3 rounded-lg transition-all duration-200 cursor-pointer flex items-center"
+                [ngClass]="{
+                  'bg-blue-500 text-white shadow-md': selectedId === item.id,
+                  'bg-blue-50 text-blue-800 hover:bg-blue-100':
+                    selectedId !== item.id
+                }"
+                (click)="CambiarEvolution(item.id)"
+              >
+                <div class="flex-1">
+                  <div class="font-medium">
+                    Registro #{{ item.evolutionRecordNumber }}
+                  </div>
+                  <div class="text-sm opacity-80">
+                    {{ convertirFecha(item.createdAt) }}
+                  </div>
+                </div>
+                <div
+                  *ngIf="selectedId === item.id"
+                  class="h-2 w-2 rounded-full bg-white"
+                ></div>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="lg:col-span-4 bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100"
+      >
+        <div class="p-4">
+          @if(!creatingEvo ){
+          <div class="flex flex-row justify-between">
+            <button
+              (click)="downloadPdfEvo()"
+              class="w-full py-2 px-3 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-600 hover:to-blue-700 text-white text-sm font-medium rounded-md shadow-sm transition-all duration-200 flex items-center justify-center gap-2"
+            >
+              <mat-icon
+                aria-hidden="false"
+                aria-label="Example home icon"
+                fontIcon="file_download"
+              ></mat-icon>
+            </button>
+            <hr />
+            <button
+              (click)="openEvoPdfViewer()"
+              class="w-full py-2 px-3 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-600 hover:to-blue-700 text-white text-sm font-medium rounded-md shadow-sm transition-all duration-200 flex items-center justify-center gap-2"
+            >
+              <mat-icon
+                aria-hidden="false"
+                aria-label="Example home icon"
+                fontIcon="remove_red_eye"
+              ></mat-icon>
+            </button>
+          </div>
+          }@else {
+          <button
+            (click)="CancelarCreacion()"
+            class="w-full py-2 px-3 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-600 hover:to-blue-700 text-white text-sm font-medium rounded-md shadow-sm transition-all duration-200 flex items-center justify-center gap-2"
+            label="cancelar"
+          >
+            <mat-icon
+              aria-hidden="false"
+              aria-label="Example home icon"
+              fontIcon="close"
+            ></mat-icon>
+          </button>
+          }
+
+          <app-examen-perinatologia
+            (isCreated)="isCreated()"
+            (CrearEvoNuevo)="CrearEvoNuevo()"
+          ></app-examen-perinatologia>
+        </div>
+      </section>
+
+      <section
+        class="lg:col-span-1 bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 h-screen"
+      >
+        <div class="p-4 bg-gradient-to-r from-blue-600 to-blue-500">
+          <h2 class="font-semibold text-white">
+            Órdenes Médicas
+            <span class="text-sm opacity-90"
+              >({{ getTotalOrdersCount() }})</span
+            >
+          </h2>
+        </div>
+
+        <div class="p-4">
+          <div class="mb-4">
+            <ng-container *ngIf="getTotalOrdersCount() > 0; else noOrders">
+              <!-- Vertical Lists for different order types -->
+              <div
+                class="space-y-4 h-[calc(100vh-300px)] sm:h-[calc(100vh-350px)] md:h-screen overflow-y-auto pr-1"
+              >
+                <!-- Tratamientos Section -->
+                <div class="border border-green-200 rounded-lg overflow-hidden">
+                  <div class="bg-gradient-to-r from-green-500 to-green-600 p-3">
+                    <div class="flex items-center gap-2 text-white">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="h-5 w-5"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                        />
+                      </svg>
+                      <span class="font-medium text-sm">Tratamientos</span>
+                      <span
+                        class="bg-white bg-opacity-20 text-xs px-2 py-0.5 rounded-full ml-auto"
+                      >
+                        {{ categorizedOrders.treatments.length }}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div
+                    class="p-3"
+                    *ngIf="
+                      categorizedOrders.treatments.length > 0;
+                      else noTreatments
+                    "
+                  >
+                    <div class="space-y-2">
+                      <div
+                        *ngFor="
+                          let order of categorizedOrders.treatments;
+                          trackBy: trackByOrderId
+                        "
+                        class="p-3 bg-gradient-to-r from-green-50 to-green-100 rounded-lg border border-green-200 hover:shadow-md transition-all duration-200"
+                      >
+                        <div class="flex justify-between items-start mb-2">
+                          <div class="flex items-center gap-2">
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              class="h-4 w-4 text-green-600"
+                              fill="none"
+                              viewBox="0 0 24 24"
+                              stroke="currentColor"
+                            >
+                              <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                              />
+                            </svg>
+                            <span class="font-medium text-sm text-gray-800"
+                              >Tratamiento</span
+                            >
+                          </div>
+                        </div>
+
+                        <div class="text-sm text-gray-700 mb-3 line-clamp-2">
+                          {{ order.observations || "Sin observaciones" }}
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 text-sm">
+                          <div class="relative group m-1">
+                            <button
+                              (click)="
+                                downloadPdf(
+                                  order.typeMedicalOrder,
+                                  order.id?.toString()!
+                                )
+                              "
+                              class="w-full py-2 px-3 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white text-sm font-medium rounded-md shadow-sm transition-all duration-200 flex items-center justify-center gap-2"
+                            >
+                              <mat-icon
+                                aria-hidden="false"
+                                aria-label="Example home icon"
+                                fontIcon="file_download"
+                              ></mat-icon>
+                            </button>
+                            <span
+                              class="absolute -top-10 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-xs rounded-md px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10 whitespace-nowrap"
+                            >
+                              Descargar el pdf
+                            </span>
+                          </div>
+                          <div class="relative group m-1">
+                            <button
+                              (click)="
+                                openPdfViewer(
+                                  order.typeMedicalOrder,
+                                  order.id?.toString()!
+                                )
+                              "
+                              class="w-full py-2 px-3 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white text-sm font-medium rounded-md shadow-sm transition-all duration-200 flex items-center justify-center gap-2"
+                            >
+                              <mat-icon
+                                aria-hidden="false"
+                                aria-label="Example home icon"
+                                fontIcon="remove_red_eye"
+                              ></mat-icon>
+                            </button>
+                            <span
+                              class="absolute -top-10 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-xs rounded-md px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10 whitespace-nowrap"
+                            >
+                              Ver pdf</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <ng-template #noTreatments>
+                    <div class="p-4 text-center">
+                      <div
+                        class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-2"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          class="h-4 w-4 text-green-600"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                          />
+                        </svg>
+                      </div>
+                      <p class="text-gray-500 text-xs">No hay tratamientos</p>
+                    </div>
+                  </ng-template>
+                </div>
+
+                <!-- Prescripciones Section -->
+                <div
+                  class="border border-purple-200 rounded-lg overflow-hidden"
+                >
+                  <div
+                    class="bg-gradient-to-r from-purple-500 to-purple-600 p-3"
+                  >
+                    <div class="flex items-center gap-2 text-white">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="h-5 w-5"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"
+                        />
+                      </svg>
+                      <span class="font-medium text-sm">Prescripciones</span>
+                      <span
+                        class="bg-white bg-opacity-20 text-xs px-2 py-0.5 rounded-full ml-auto"
+                      >
+                        {{ categorizedOrders.prescriptions.length }}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div
+                    class="p-3"
+                    *ngIf="
+                      categorizedOrders.prescriptions.length > 0;
+                      else noPrescriptions
+                    "
+                  >
+                    <div class="space-y-2">
+                      <div
+                        *ngFor="
+                          let order of categorizedOrders.prescriptions;
+                          trackBy: trackByOrderId
+                        "
+                        class="p-3 bg-gradient-to-r from-purple-50 to-purple-100 rounded-lg border border-purple-200 hover:shadow-md transition-all duration-200"
+                      >
+                        <div class="flex justify-between items-start mb-2">
+                          <div class="flex items-center gap-2">
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              class="h-4 w-4 text-purple-600"
+                              fill="none"
+                              viewBox="0 0 24 24"
+                              stroke="currentColor"
+                            >
+                              <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"
+                              />
+                            </svg>
+                            <span class="font-medium text-sm text-gray-800"
+                              >Prescripción</span
+                            >
+                          </div>
+                        </div>
+
+                        <div class="text-sm text-gray-700 mb-3 line-clamp-2">
+                          {{ order.observations || "Sin observaciones" }}
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2">
+                          <div class="relative group m-1">
+                            <button
+                              (click)="
+                                downloadPdf(
+                                  order.typeMedicalOrder,
+                                  order.id?.toString()!
+                                )
+                              "
+                              class="w-full py-2 px-3 bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white text-sm font-medium rounded-md shadow-sm transition-all duration-200 flex items-center justify-center gap-2"
+                            >
+                              <mat-icon
+                                aria-hidden="false"
+                                aria-label="Example home icon"
+                                fontIcon="file_download"
+                              ></mat-icon>
+                            </button>
+                            <span
+                              class="absolute -top-10 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-xs rounded-md px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10 whitespace-nowrap"
+                            >
+                              Descargar pdf</span
+                            >
+                          </div>
+                          <div class="relative group m-1">
+                            <button
+                              (click)="
+                                openPdfViewer(
+                                  order.typeMedicalOrder,
+                                  order.id?.toString()!
+                                )
+                              "
+                              class="w-full py-2 px-3 bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white text-sm font-medium rounded-md shadow-sm transition-all duration-200 flex items-center justify-center gap-2"
+                            >
+                              <mat-icon
+                                aria-hidden="false"
+                                aria-label="Example home icon"
+                                fontIcon="remove_red_eye"
+                              ></mat-icon>
+                            </button>
+                            <span
+                              class="absolute -top-10 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-xs rounded-md px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10 whitespace-nowrap"
+                            >
+                              Ver pdf</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <ng-template #noPrescriptions>
+                    <div class="p-4 text-center">
+                      <div
+                        class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-2"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          class="h-4 w-4 text-purple-600"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"
+                          />
+                        </svg>
+                      </div>
+                      <p class="text-gray-500 text-xs">No hay prescripciones</p>
+                    </div>
+                  </ng-template>
+                </div>
+
+                <!-- Exámenes Section -->
+                <div
+                  class="border border-orange-200 rounded-lg overflow-hidden"
+                >
+                  <div
+                    class="bg-gradient-to-r from-orange-500 to-orange-600 p-3"
+                  >
+                    <div class="flex items-center gap-2 text-white">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="h-5 w-5"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"
+                        />
+                      </svg>
+                      <span class="font-medium text-sm">Exámenes</span>
+                      <span
+                        class="bg-white bg-opacity-20 text-xs px-2 py-0.5 rounded-full ml-auto"
+                      >
+                        {{ categorizedOrders.examinations.length }}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div
+                    class="p-3"
+                    *ngIf="
+                      categorizedOrders.examinations.length > 0;
+                      else noExaminations
+                    "
+                  >
+                    <div class="space-y-2">
+                      <div
+                        *ngFor="
+                          let order of categorizedOrders.examinations;
+                          trackBy: trackByOrderId
+                        "
+                        class="p-3 bg-gradient-to-r from-orange-50 to-orange-100 rounded-lg border border-orange-200 hover:shadow-md transition-all duration-200"
+                      >
+                        <div class="flex justify-between items-start mb-2">
+                          <div class="flex items-center gap-2">
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              class="h-4 w-4 text-orange-600"
+                              fill="none"
+                              viewBox="0 0 24 24"
+                              stroke="currentColor"
+                            >
+                              <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"
+                              />
+                            </svg>
+                            <span class="font-medium text-sm text-gray-800"
+                              >Examen</span
+                            >
+                          </div>
+                        </div>
+
+                        <div class="text-sm text-gray-700 mb-3 line-clamp-2">
+                          {{ order.observations || "Sin observaciones" }}
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3">
+                          <div class="relative group m-1">
+                            <button
+                              (click)="
+                                downloadPdf(
+                                  order.typeMedicalOrder,
+                                  order.id?.toString()!
+                                )
+                              "
+                              class="w-full py-2 px-3 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white text-sm font-medium rounded-md shadow-sm transition-all duration-200 flex items-center justify-center gap-2"
+                            >
+                              <mat-icon
+                                aria-hidden="false"
+                                aria-label="Example home icon"
+                                fontIcon="file_download"
+                              ></mat-icon>
+                            </button>
+                            <span
+                              class="absolute -top-10 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-xs rounded-md px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10 whitespace-nowrap"
+                            >
+                              Descargar pdf</span
+                            >
+                          </div>
+                          <div class="relative group m-1">
+                            <button
+                              (click)="
+                                openPdfViewer(
+                                  order.typeMedicalOrder,
+                                  order.id?.toString()!
+                                )
+                              "
+                              class="w-full py-2 px-3 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white text-sm font-medium rounded-md shadow-sm transition-all duration-200 flex items-center justify-center gap-2"
+                            >
+                              <mat-icon
+                                aria-hidden="false"
+                                aria-label="Example home icon"
+                                fontIcon="remove_red_eye"
+                              ></mat-icon>
+                            </button>
+                            <span
+                              class="absolute -top-10 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-xs rounded-md px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10 whitespace-nowrap"
+                            >
+                              Ver pdf</span
+                            >
+                          </div>
+
+                          <div class="relative group m-1">
+                            <button
+                              (click)="OpcionesExamen(order.id!)"
+                              class="w-full py-2 px-3 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white text-sm font-medium rounded-md shadow-sm transition-all duration-200 flex items-center justify-center gap-2"
+                            >
+                              <mat-icon
+                                aria-hidden="false"
+                                aria-label="Example home icon"
+                                fontIcon="settings"
+                              ></mat-icon>
+                            </button>
+                            <span
+                              class="absolute -top-10 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-xs rounded-md px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10 whitespace-nowrap"
+                            >
+                              Opciones</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <ng-template #noExaminations>
+                    <div class="p-4 text-center">
+                      <div
+                        class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-2"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          class="h-4 w-4 text-orange-600"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"
+                          />
+                        </svg>
+                      </div>
+                      <p class="text-gray-500 text-xs">No hay exámenes</p>
+                    </div>
+                  </ng-template>
+                </div>
+              </div>
+            </ng-container>
+
+            <ng-template #noOrders>
+              <div
+                class="py-6 flex flex-col items-center justify-center text-center"
+              >
+                <div
+                  class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-3"
+                >
+                  <mat-icon class="text-blue-500 text-2xl"
+                    >description</mat-icon
+                  >
+                </div>
+                <p class="text-gray-600 text-sm">
+                  No hay órdenes médicas asignadas al paciente
+                </p>
+              </div>
+            </ng-template>
+          </div>
+
+          <button
+            *ngIf="!selectedId"
+            (click)="isOpen = true"
+            class="w-full py-3 px-4 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 text-white font-medium rounded-lg shadow-sm transition-all duration-200 flex items-center justify-center gap-2"
+          >
+            <mat-icon class="text-lg">add</mat-icon>
+            Crear Nueva Orden
+          </button>
+          <div
+            *ngIf="
+              isNuevo &&
+              ((MOExaminationTemp && MOExaminationTemp.length > 0) ||
+                (MOTreatmentTemp && MOTreatmentTemp.length > 0) ||
+                MOPrescriptionTemp)
+            "
+            class="m-4 p-4 bg-white shadow-md rounded-xl border border-gray-200"
+          >
+            <div *ngIf="MOExaminationTemp && MOExaminationTemp.length > 0">
+              <h3 class="text-lg font-semibold text-blue-700 mb-4">
+                Creando Examenes
+              </h3>
+
+              <div
+                *ngFor="let item of MOExaminationTemp"
+                class="bg-orange-500 border border-blue-200 rounded-lg px-4 py-2 mb-2 text-sm text-white truncate"
+              >
+                <a
+                  class="cursor-pointer"
+                  (click)="enviarTempMOE(item, item.id!.toString())"
+                >
+                  {{ item.observations }}
+                </a>
+              </div>
+            </div>
+            <!-- Ordenes Tratamientos Temporales -->
+            <div *ngIf="MOTreatmentTemp && MOTreatmentTemp.length > 0">
+              <h3 class="text-lg font-semibold text-blue-700 mb-4">
+                Creando Tratamientos
+              </h3>
+
+              <div
+                *ngFor="let item of MOTreatmentTemp"
+                class="bg-green-600 border border-blue-200 rounded-lg px-4 py-2 mb-2 text-sm text-white truncate"
+              >
+                <div
+                  class="cursor-pointer"
+                  (click)="enviarTempMOT(item, item.id!.toString())"
+                >
+                  {{ item.observations }}
+                </div>
+              </div>
+            </div>
+            <div *ngIf="MOPrescriptionTemp">
+              <h3 class="text-lg font-semibold text-blue-700 mb-4">
+                Creando Prescripcion
+              </h3>
+
+              <div
+                class="bg-purple-500 border border-blue-200 rounded-lg px-4 py-2 mb-2 text-sm text-white truncate"
+              >
+                <div
+                  class="cursor-pointer"
+                  (click)="
+                    enviarTempMOP(
+                      MOPrescriptionTemp,
+                      MOPrescriptionTemp.id!.toString()
+                    )
+                  "
+                >
+                  {{ MOPrescriptionTemp.observations }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div
+    *ngIf="isOpen"
+    class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4 backdrop-blur-sm transition-all duration-300"
+  >
+    <div
+      class="bg-white rounded-xl shadow-xl w-full max-w-3xl max-h-[90vh] overflow-hidden animate-fadeIn"
+    >
+      <div
+        class="p-4 bg-gradient-to-r from-blue-600 to-blue-500 flex justify-between items-center"
+      >
+        <h2 class="font-semibold text-white text-lg">Nueva Orden Médica</h2>
+        <button
+          (click)="isOpen = false"
+          class="text-white hover:bg-white hover:bg-opacity-20 rounded-full p-1 transition-colors duration-200"
+        >
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      <div class="overflow-y-auto max-h-[calc(90vh-80px)]">
+        <div class="p-6">
+          <app-menu-medical #menu />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

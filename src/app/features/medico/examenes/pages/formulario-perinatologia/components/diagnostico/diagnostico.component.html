@@ -1,0 +1,106 @@
+<div class="field mb-4">
+  <label for="diagnosisSearch" class="block text-900 font-medium mb-2">
+    Buscar diagnóstico
+  </label>
+  <p-autoComplete
+    #diagnosisAutoComplete
+    [(ngModel)]="selectedDiagnosis"
+    [suggestions]="filteredDiagnoses()"
+    (completeMethod)="searchDiagnosis($event)"
+    (onSelect)="onDiagnosisSelected($event)"
+    field="description"
+    placeholder="Escriba al menos 3 caracteres..."
+    [minLength]="3"
+    [delay]="300"
+    [forceSelection]="true"
+    class="w-full"
+    styleClass="w-full"
+  >
+    <ng-template let-diagnosis pTemplate="item">
+      <div class="flex align-items-center gap-2">
+        <span class="font-semibold">{{ diagnosis.code }}</span>
+        <span>-</span>
+        <span>{{ diagnosis.description }}</span>
+      </div>
+    </ng-template>
+  </p-autoComplete>
+</div>
+
+<div [formGroup]="form">
+  <div formArrayName="icdCodes">
+    <div
+      *ngFor="let icdCode of icdCodesArray.controls; let i = index"
+      [formGroupName]="i"
+      class="surface-card p-4 mb-3 border-round shadow-1"
+    >
+      <div class="flex justify-content-between align-items-center mb-3">
+        <div class="text-900 font-semibold">Diagnóstico {{ i + 1 }}</div>
+        <button
+          pButton
+          type="button"
+          icon="pi pi-trash"
+          class="p-button-rounded p-button-danger p-button-text"
+          (click)="removeDiagnosis(i)"
+        ></button>
+      </div>
+
+      <div class="grid">
+        <div class="col-12 md:col-4">
+          <div class="field">
+            <label [for]="'code' + i" class="block text-900 font-medium mb-2">
+              Código
+            </label>
+            <input
+              [id]="'code' + i"
+              type="text"
+              pInputText
+              formControlName="code"
+              readonly
+              class="w-full"
+            />
+          </div>
+        </div>
+
+        <div class="col-12 md:col-8">
+          <div class="field">
+            <label
+              [for]="'description' + i"
+              class="block text-900 font-medium mb-2"
+            >
+              Descripción
+            </label>
+            <textarea
+              [id]="'description' + i"
+              pInputTextarea
+              formControlName="description"
+              rows="2"
+              [autoResize]="true"
+              readonly
+              class="w-full"
+            ></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="icdCodesArray.length === 0" class="text-center p-4 text-500">
+    No se han agregado diagnósticos. Utilice el buscador para agregar.
+  </div>
+
+  <div class="field mt-4">
+    <label for="observation" class="block text-900 font-medium mb-2">
+      Observaciones
+    </label>
+    <textarea
+      id="observation"
+      pInputTextarea
+      formControlName="observation"
+      rows="3"
+      [autoResize]="true"
+      placeholder="Observaciones adicionales..."
+      class="w-full"
+    ></textarea>
+    <app-ha-cambiado [form]="this.form" [campo]="'observation'" />
+  </div>
+</div>

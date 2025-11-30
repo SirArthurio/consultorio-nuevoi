@@ -1,0 +1,47 @@
+<div
+  class="flex items-center justify-center bg-gradient-to-br from-primary-100/60 via-surface-100/30 to-primary-300/40 backdrop-blur-lg p-4 sm:p-6"
+>
+  <div
+    class="text-center w-full max-w-6xl bg-white/15 dark:bg-black/30 backdrop-blur-2xl border border-white/20 rounded-3xl shadow-[0_8px_32px_rgba(31,38,135,0.37)] p-6 md:p-10 animate-fade-in"
+  >
+    <!-- Encabezado -->
+    <div class="flex flex-col items-center mb-8">
+      <img
+        [src]="logoCreate"
+        alt="Logo"
+        class="w-16 h-16 object-contain mb-3 drop-shadow-xl animate-pulse"
+      />
+      <h2
+        class="text-2xl sm:text-3xl font-bold text-primary drop-shadow-md tracking-wide"
+      >
+        {{ isEdit() ? "Edición" : "Creación" }} de {{ nombre() }}
+      </h2>
+      <div class="h-[3px] w-20 bg-primary rounded-full mt-2"></div>
+    </div>
+
+    <ng-content> </ng-content>
+    <div class="col-span-full flex justify-end mt-8">
+      @if (!cargando()) {
+      <button
+        pButton
+        type="submit"
+        (click)="this.avisar()"
+        class="relative px-10 py-3 rounded-full font-semibold text-white text-lg transition-all duration-300 bg-gradient-to-r from-primary-500 to-primary-700 shadow-lg hover:shadow-primary/50 overflow-hidden group"
+      >
+        <span
+          class="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-xl"
+        ></span>
+        <span class="relative z-10">
+          {{ this.isEdit() ? "Guardar" : "Crear" }}
+        </span>
+      </button>
+      } @else {
+      <div
+        class="flex justify-center items-center h-full bg-white/10 border rounded-xl p-4"
+      >
+        <p-progress-spinner ariaLabel="loading" />
+      </div>
+      }
+    </div>
+  </div>
+</div>

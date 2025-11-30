@@ -1,0 +1,85 @@
+<p-toast />
+<p-confirmdialog />
+
+<form
+  class="p-fluid"
+  [formGroup]="formularioPatientEdit"
+  (ngSubmit)="verificar()"
+>
+  <!-- Fecha Fin -->
+  <div class="field">
+    <label for="endDateLastAffilliation" class="font-medium"
+      >Fecha Fin Afiliación Vieja</label
+    >
+    <p-calendar
+      id="endDateLastAffilliation"
+      formControlName="endDateLastAffilliation"
+      [maxDate]="fechaAntesDeHoy"
+      dateFormat="dd/mm/yy"
+      showIcon="true"
+      inputId="endDateLastAffilliation"
+    ></p-calendar>
+
+    <small
+      *ngIf="
+          formularioPatientEdit.errors?.['fechaInvalida'] &&
+          (formularioPatientEdit.get('startDateNewAffilliation')?.touched ||
+            formularioPatientEdit.get('endDateLastAffilliation')?.touched)
+        "
+      class="p-error block mt-1"
+    >
+      La nueva fecha de afiliación debe ser posterior a la anterior.
+    </small>
+  </div>
+
+  <!-- Fecha Inicio -->
+  <div class="field">
+    <label for="startDateNewAffilliation" class="font-medium"
+      >Fecha Inicio Nueva Afiliación</label
+    >
+    <p-calendar
+      id="startDateNewAffilliation"
+      formControlName="startDateNewAffilliation"
+      [maxDate]="fechaAntesDeHoy"
+      dateFormat="dd/mm/yy"
+      showIcon="true"
+      inputId="startDateNewAffilliation"
+    ></p-calendar>
+  </div>
+
+  <!-- EPS -->
+  <div class="field">
+    <label for="epsId" class="font-medium">Selecciona la EPS</label>
+    <p-dropdown
+      id="epsId"
+      formControlName="epsId"
+      [options]="epsList()"
+      optionLabel="name"
+      optionValue="id"
+      placeholder="Seleccione una EPS"
+      showClear="true"
+      filter="true"
+    ></p-dropdown>
+  </div>
+
+  <!-- Botones -->
+  <div class="flex justify-end gap-2 mt-4">
+    <p-button
+      label="Cancelar"
+      icon="pi pi-times"
+      severity="secondary"
+      (onClick)="cancelar()"
+    ></p-button>
+    @if(isLoading()){
+    <p-progress-spinner />
+    }@else{
+    <p-button
+      label="Guardar Cambios"
+      icon="pi pi-check"
+      type="submit"
+      (onclick)="editarDatos()"
+      [disabled]="!formularioPatientEdit.valid"
+    ></p-button>
+    }
+  </div>
+</form>

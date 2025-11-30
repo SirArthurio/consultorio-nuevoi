@@ -1,0 +1,19 @@
+.card {
+  @apply bg-white rounded-[10px] shadow-lg overflow-hidden text-center justify-center w-full h-full relative [transform-style:preserve-3d] transition-transform duration-700;
+}
+
+.card img {
+  @apply w-full h-full object-contain absolute top-0 left-0 z-[1] hover:scale-110 transition-all duration-300;
+}
+
+.card-content {
+  @apply absolute bottom-0 left-0 w-full bg-white/85 p-4 z-[2];
+}
+
+.quote {
+  @apply text-[1.2rem] font-bold text-[#0056a3] mb-2;
+}
+
+.description {
+  @apply text-[0.95rem] text-[#555];
+}

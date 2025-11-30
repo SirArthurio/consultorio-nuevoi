@@ -1,0 +1,8 @@
+<app-table
+  [data]="{
+    datos: this.obtenerMedicos.data()?.data?.page || [],
+    url: 'admin/medico/crear-medico'
+  }"
+  [totalPages]="this.totalPages()"
+  [isLoading]="this.obtenerMedicos.isLoading()"
+/>

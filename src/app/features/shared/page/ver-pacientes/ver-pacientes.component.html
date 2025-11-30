@@ -1,0 +1,8 @@
+<app-table
+  [data]="{
+    datos: this.obtenerPacientes.data()?.data?.page || [],
+    url: 'common/paciente/crear-paciente'
+  }"
+  [totalPages]="this.totalPages()"
+  [isLoading]="this.obtenerPacientes.isLoading()"
+/>

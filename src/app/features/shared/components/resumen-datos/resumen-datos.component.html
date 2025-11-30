@@ -1,0 +1,83 @@
+<div class="p-6 sm:p-8 animate-fadeIn space-y-8">
+  <div class="text-center space-y-4">
+    <div
+      class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-green-100"
+    >
+      <svg
+        class="h-10 w-10 text-green-600"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M5 13l4 4L19 7"
+        />
+      </svg>
+    </div>
+    <h2 class="text-2xl font-bold text-gray-800">¡Registro Completado!</h2>
+    <p class="text-gray-600">Sus datos han sido registrados correctamente.</p>
+  </div>
+
+  <div class="border-t border-b border-gray-200 py-6">
+    <h3 class="font-medium text-gray-700 mb-4 text-lg">Resumen de datos:</h3>
+    <div class="bg-gray-50 rounded-lg p-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div *ngFor="let item of lista()">
+          <p class="py-1">
+            <span class="font-medium">{{ item.name }}:</span>
+            {{ item.value }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botones -->
+  <!-- <div class="flex flex-col sm:flex-row justify-center gap-4">
+    <button
+      type="button"
+      (click)="emitirReset()"
+      class="inline-flex items-center justify-center px-5 py-2.5 border border-gray-300 text-base font-medium rounded-md shadow-sm text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition"
+    >
+      <svg
+        class="h-5 w-5 mr-2"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+        />
+      </svg>
+      Nuevo Registro
+    </button>
+
+    <button
+      [routerLink]="['/registrar']"
+      routerLinkActive="router-link-active"
+      type="button"
+      class="inline-flex items-center justify-center px-5 py-2.5 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition"
+    >
+      <svg
+        class="h-5 w-5 mr-2"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
+        />
+      </svg>
+      Ir al Inicio
+    </button>
+  </div> -->
+</div>

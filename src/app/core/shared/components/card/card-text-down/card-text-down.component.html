@@ -1,0 +1,15 @@
+<div
+  class="card"
+  [routerLink]="[item()?.url]"
+  routerLinkActive="router-link-active"
+>
+  <img [src]="item()?.image" alt="{{ item()?.title }}" />
+  @if(text()){
+  <div class="card-content">
+    <p class="quote">{{ item()?.title }}</p>
+    <p class="description">
+      {{ item()?.description }}
+    </p>
+  </div>
+  }
+</div>

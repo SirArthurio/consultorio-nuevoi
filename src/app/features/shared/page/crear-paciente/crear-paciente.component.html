@@ -1,0 +1,239 @@
+<p-toast />
+<p-confirmdialog />
+
+<app-creacion
+  (accionARealizar)="accionARealizar()"
+  [isEdit]="isEditar()"
+  [list]="lista"
+  [nombre]="'Paciente'"
+  [cargando]="isLoading()"
+>
+  <div class="p-6 max-w-3xl mx-auto">
+    <form
+      [formGroup]="formPaciente"
+      (ngSubmit)="onSubmit()"
+      class="grid grid-cols-1 md:grid-cols-2 gap-5"
+    >
+      <!-- Tipo de Documento -->
+      <div class="flex flex-col">
+        <label class="mb-1 font-medium text-primary-800 dark:text-primary-200"
+          >Tipo de documento</label
+        >
+        <p-dropdown
+          [options]="documentTypes"
+          formControlName="documentType"
+          placeholder="Seleccione..."
+          class="w-full"
+          optionLabel="viewValue"
+          optionValue="value"
+        ></p-dropdown>
+      </div>
+
+      <!-- Número de documento -->
+      <div class="flex flex-col">
+        <label class="mb-1 font-medium text-primary-800 dark:text-primary-200"
+          >Número de documento</label
+        >
+        <input
+          pInputText
+          formControlName="documentNumber"
+          type="text"
+          class="w-full"
+          placeholder="Ingrese el número"
+          maxlength="10"
+          SoloNumeros
+        />
+      </div>
+
+      <!-- Nombre -->
+      <div class="flex flex-col">
+        <label class="mb-1 font-medium text-primary-800 dark:text-primary-200"
+          >Nombre</label
+        >
+        <input
+          pInputText
+          formControlName="name"
+          type="text"
+          placeholder="Nombre"
+        />
+      </div>
+
+      <!-- Apellido -->
+      <div class="flex flex-col">
+        <label class="mb-1 font-medium text-primary-800 dark:text-primary-200"
+          >Apellido</label
+        >
+        <input
+          pInputText
+          formControlName="lastName"
+          type="text"
+          placeholder="Apellido"
+        />
+      </div>
+
+      <!-- Género -->
+      <div class="flex flex-col">
+        <label class="mb-1 font-medium text-primary-800 dark:text-primary-200"
+          >Género</label
+        >
+        <p-dropdown
+          [options]="genres"
+          formControlName="genre"
+          placeholder="Seleccione..."
+          class="w-full"
+          optionLabel="viewValue"
+          optionValue="value"
+        ></p-dropdown>
+      </div>
+
+      <!-- Fecha de nacimiento -->
+      <div class="flex flex-col">
+        <label class="mb-1 font-medium text-primary-800 dark:text-primary-200"
+          >Fecha de nacimiento</label
+        >
+        <p-calendar
+          formControlName="dateOfBirth"
+          dateFormat="dd/mm/yy"
+          showIcon="true"
+          class="w-full"
+          [minDate]="min"
+          [maxDate]="max"
+        ></p-calendar>
+      </div>
+
+      <!-- Lugar de nacimiento -->
+      <div class="flex flex-col">
+        <label class="mb-1 font-medium text-primary-800 dark:text-primary-200"
+          >Lugar de nacimiento</label
+        >
+        <input
+          pInputText
+          formControlName="birthPlace"
+          type="text"
+          placeholder="Ciudad de nacimiento"
+        />
+      </div>
+
+      <!-- Dirección -->
+      <div class="flex flex-col">
+        <label class="mb-1 font-medium text-primary-800 dark:text-primary-200"
+          >Dirección</label
+        >
+        <input
+          pInputText
+          formControlName="address"
+          type="text"
+          placeholder="Dirección"
+        />
+      </div>
+
+      <!-- Profesión -->
+      <div class="flex flex-col">
+        <label class="mb-1 font-medium text-primary-800 dark:text-primary-200"
+          >Profesión</label
+        >
+        <input
+          pInputText
+          formControlName="profession"
+          type="text"
+          placeholder="Profesión"
+        />
+      </div>
+
+      <!-- Grupo sanguíneo -->
+      <div class="flex flex-col">
+        <label class="mb-1 font-medium text-primary-800 dark:text-primary-200"
+          >Tipo de sangre</label
+        >
+        <p-dropdown
+          [options]="bloodTypes"
+          formControlName="bloodType"
+          placeholder="Seleccione..."
+          class="w-full"
+          optionLabel="viewValue"
+          optionValue="value"
+        ></p-dropdown>
+      </div>
+
+      <!-- Estado civil -->
+      <div class="flex flex-col">
+        <label class="mb-1 font-medium text-primary-800 dark:text-primary-200"
+          >Estado civil</label
+        >
+        <p-dropdown
+          [options]="maritalStatuses"
+          formControlName="maritalStatus"
+          placeholder="Seleccione..."
+          class="w-full"
+          optionLabel="viewValue"
+          optionValue="value"
+        ></p-dropdown>
+      </div>
+
+      <!-- Teléfono -->
+      <div class="flex flex-col md:col-span-2">
+        <label class="mb-1 font-medium text-primary-800 dark:text-primary-200"
+          >Número de teléfono</label
+        >
+        <input
+          pInputText
+          formControlName="phoneNumber"
+          type="text"
+          placeholder="Ingrese número de contacto"
+          maxlength="10"
+          SoloNumeros
+          class="w-full"
+        />
+      </div>
+    </form>
+    <div class="p-6 max-w-xl mx-auto">
+      <form
+        [formGroup]="formAfiliacion"
+        (ngSubmit)="onSubmit()"
+        class="grid grid-cols-1 md:grid-cols-2 gap-5"
+      >
+        <!-- Fecha de inicio de afiliación -->
+        <div class="flex flex-col md:col-span-2">
+          <label class="mb-1 font-medium">
+            Fecha de inicio de afiliación
+          </label>
+          <p-calendar
+            formControlName="startDateCurrentAffilliation"
+            dateFormat="dd/mm/yy"
+            showIcon="true"
+            class="w-full"
+          ></p-calendar>
+        </div>
+
+        <!-- EPS -->
+        <div class="flex flex-col md:col-span-2">
+          <label class="mb-1 font-medium"> EPS </label>
+          <p-dropdown
+            [options]="epsList()"
+            formControlName="epsId"
+            placeholder="Seleccione EPS..."
+            class="w-full"
+            optionLabel="name"
+            optionValue="id"
+          ></p-dropdown>
+        </div>
+      </form>
+    </div>
+  </div>
+</app-creacion>
+<p-confirmDialog key="confirm-resumen">
+  <ng-template pTemplate="message">
+    <app-resumen-datos [lista]="lista" />
+  </ng-template>
+</p-confirmDialog>
+<p-dialog
+  header="Editar Afiliación del Paciente"
+  [(visible)]="visible"
+  [modal]="true"
+  [style]="{ width: '35rem' }"
+  [draggable]="false"
+  [resizable]="false"
+  [closable]="true"
+  [dismissableMask]="true"
+>
+</p-dialog>

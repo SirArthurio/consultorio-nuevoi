@@ -1,0 +1,180 @@
+<p-toast />
+<p-confirmdialog />
+
+<app-creacion
+  (accionARealizar)="accionARealizar()"
+  [isEdit]="isEditar()"
+  [list]="lista"
+  [nombre]="'Medico'"
+  [cargando]="isLoading()"
+>
+  <form
+    [formGroup]="form"
+    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-left"
+  >
+    <!-- Tipo de documento -->
+    <div class="flex flex-col">
+      <label class="font-semibold mb-1 text-primary-800 dark:text-primary-200">
+        Tipo de documento
+      </label>
+      <p-dropdown
+        [options]="documentTypes"
+        [formControl]="this.form.documentType"
+        optionLabel="viewValue"
+        optionValue="value"
+        placeholder="Seleccione tipo de documento"
+        appValidationClass
+      ></p-dropdown>
+    </div>
+
+    <!-- Número de documento -->
+    <div class="flex flex-col">
+      <label class="font-semibold mb-1 text-primary-800 dark:text-primary-200">
+        Número de documento
+      </label>
+      <input
+        pInputText
+        type="text"
+        [formControl]="this.form.documentNumber"
+        placeholder="Ingrese número de documento"
+        appValidationClass
+        SoloNumeros
+      />
+    </div>
+
+    <!-- Nombre -->
+    <div class="flex flex-col">
+      <label class="font-semibold mb-1 text-primary-800 dark:text-primary-200">
+        Nombre
+      </label>
+      <input
+        pInputText
+        type="text"
+        [formControl]="this.form.name"
+        placeholder="Ingrese nombre"
+        appValidationClass
+      />
+    </div>
+
+    <!-- Apellido -->
+    <div class="flex flex-col">
+      <label class="font-semibold mb-1 text-primary-800 dark:text-primary-200">
+        Apellido
+      </label>
+      <input
+        pInputText
+        type="text"
+        [formControl]="this.form.lastName"
+        placeholder="Ingrese apellido"
+        appValidationClass
+      />
+    </div>
+
+    <!-- Género -->
+    <div class="flex flex-col">
+      <label class="font-semibold mb-1 text-primary-800 dark:text-primary-200">
+        Género
+      </label>
+      <p-dropdown
+        [options]="genders"
+        [formControl]="this.form.genre"
+        optionLabel="viewValue"
+        optionValue="value"
+        placeholder="Seleccione género"
+        appValidationClass
+      ></p-dropdown>
+    </div>
+
+    <!-- Fecha de nacimiento -->
+    <div class="flex flex-col">
+      <label class="font-semibold mb-1 text-primary-800 dark:text-primary-200">
+        Fecha de nacimiento
+      </label>
+      <p-calendar
+        [formControl]="this.form.dateOfBirth"
+        dateFormat="dd/mm/yy"
+        showIcon="true"
+        appValidationClass
+        [maxDate]="maxDate"
+        [minDate]="minDate"
+      ></p-calendar>
+    </div>
+
+    <!-- Lugar de nacimiento -->
+    <div class="flex flex-col">
+      <label class="font-semibold mb-1 text-primary-800 dark:text-primary-200">
+        Lugar de nacimiento
+      </label>
+      <input
+        pInputText
+        type="text"
+        [formControl]="this.form.birthPlace"
+        placeholder="Ingrese lugar de nacimiento"
+        appValidationClass
+      />
+    </div>
+
+    <!-- Especialidades -->
+    <div class="flex flex-col">
+      <label class="font-semibold mb-1 text-primary-800 dark:text-primary-200">
+        Especialidades
+      </label>
+      <p-multiSelect
+        [formControl]="this.form.specialtiesId"
+        [options]="specialties()"
+        optionLabel="name"
+        optionValue="id"
+        placeholder="Seleccione especialidades"
+        display="chip"
+        appValidationClass
+      ></p-multiSelect>
+    </div>
+
+    <!-- Número Rethus -->
+    <div class="flex flex-col">
+      <label class="font-semibold mb-1"> Número Rethus </label>
+      <input
+        pInputText
+        type="text"
+        [formControl]="this.form.rethusNumber"
+        placeholder="Ingrese número Rethus"
+        appValidationClass
+      />
+    </div>
+
+    <!-- Correo electrónico -->
+    <div class="flex flex-col">
+      <label class="font-semibold mb-1 text-primary-800 dark:text-primary-200">
+        Correo electrónico
+      </label>
+      <input
+        pInputText
+        type="email"
+        [formControl]="this.form.email"
+        appValidationClass
+        placeholder="ejemplo@correo.com"
+      />
+    </div>
+
+    <!-- Contraseña -->
+    <div class="flex flex-col">
+      <label class="font-semibold mb-1 text-primary-800 dark:text-primary-200">
+        Contraseña
+      </label>
+      <input
+        type="password"
+        pPassword
+        [formControl]="this.form.password"
+        placeholder="Ingrese contraseña"
+        [feedback]="false"
+        toggleMask="true"
+        appValidationClass
+      />
+    </div>
+  </form>
+</app-creacion>
+<p-confirmDialog key="confirm-resumen">
+  <ng-template pTemplate="message">
+    <app-resumen-datos [lista]="lista" />
+  </ng-template>
+</p-confirmDialog>

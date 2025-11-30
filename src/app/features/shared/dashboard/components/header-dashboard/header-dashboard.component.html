@@ -1,0 +1,35 @@
+<nav class="flex justify-center gap-10 py-4 font-semibold tracking-wide">
+  <a
+    (click)="scrollTo('inicio')"
+    [class.active]="activeSection === 'inicio'"
+    class="cursor-pointer hover:text-primary transition-colors duration-300"
+    >Inicio</a
+  >
+
+  <a
+    (click)="scrollTo('instalaciones')"
+    [class.active]="activeSection === 'instalaciones'"
+    class="cursor-pointer hover:text-primary transition-colors duration-300"
+    >Nuestras Instalaciones</a
+  >
+  <a
+    (click)="scrollTo('nosotros')"
+    [class.active]="activeSection === 'nosotros'"
+    class="cursor-pointer hover:text-primary transition-colors duration-300"
+    >Sobre Nostros</a
+  >
+
+  <a
+    (click)="scrollTo('servicios')"
+    [class.active]="activeSection === 'servicios'"
+    class="cursor-pointer hover:text-primary transition-colors duration-300"
+    >Servicios</a
+  >
+
+  <a
+    (click)="scrollTo('contacto')"
+    [class.active]="activeSection === 'contacto'"
+    class="cursor-pointer hover:text-primary transition-colors duration-300"
+    >Contacto</a
+  >
+</nav>

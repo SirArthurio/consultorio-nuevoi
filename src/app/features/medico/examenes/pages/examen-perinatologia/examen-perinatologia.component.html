@@ -1,0 +1,194 @@
+<div class="min-h-screen">
+  <p-toast />
+  <p-confirmdialog />
+  @if (isloading() && !noShow) {
+  <p-progressSpinner />
+  } @else if (isloading() && noShow) {
+  <h2>No hay Paciente que mostrar :C</h2>
+  }
+
+  <!-- Main Content -->
+  @if(!isloading()){
+  <div class="container mx-auto py-6 px-4">
+    <p-speeddial
+      [model]="items"
+      [radius]="120"
+      type="quarter-circle"
+      direction="up-left"
+      styleClass="fixed-speeddial"
+      [tooltipOptions]="{ tooltipPosition: 'left' }"
+      [style]="{
+        position: 'fixed',
+        right: '2rem',
+        bottom: '2rem',
+        zIndex: 1000
+      }"
+    />
+
+    <div class="grid grid-cols-1 lg:grid-cols-6 gap-6">
+      <!-- Historial Sidebar -->
+      <section
+        class="lg:col-span-1 surface-card rounded-xl shadow-sm border-1 surface-border overflow-hidden"
+      >
+        <div class="p-4 bg-primary">
+          <h2 class="font-semibold text-white m-0">Historial</h2>
+        </div>
+
+        <div class="p-3">
+          <div class="flex flex-col gap-2 max-h-screen overflow-y-auto pr-1">
+            @if (!creatingEvo) {
+            <p-button
+              icon="pi pi-save"
+              label="Crear Nuevo Registro Médico"
+              (click)="nuevoRegistroMedico()"
+              [text]="false"
+              class="w-full"
+            />
+            } @if (creatingEvo) {
+            <div
+              (click)="enviarNuevo(creatingEvo)"
+              class="p-3 rounded-lg cursor-pointer flex items-center surface-card hover:surface-hover border-2 border-primary"
+              [ngClass]="{ 'bg-red-500 text-white': selectedId === null }"
+            >
+              <div class="flex-1">
+                <div class="font-medium">En creación...</div>
+              </div>
+              <i class="pi pi-circle-fill text-xs"></i>
+            </div>
+            }
+
+            <ng-container>
+              <div
+                *ngFor="let item of minimalEvolutions()"
+                class="p-3 rounded-lg cursor-pointer flex items-center hover:surface-hover"
+                [ngClass]="{ 'bg-primary text-white': selectedId === item.id }"
+                (click)="CambiarEvolution(item.id)"
+              >
+                <div class="flex-1">
+                  <div class="font-medium">
+                    Registro #{{ item.evolutionRecordNumber }}
+                  </div>
+                  <div class="text-sm opacity-80">
+                    {{ convertirFecha(item.createdAt) }}
+                  </div>
+                </div>
+                <i
+                  *ngIf="selectedId === item.id"
+                  class="pi pi-circle-fill text-xs"
+                ></i>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Content Area -->
+      <section
+        class="lg:col-span-4 surface-card rounded-xl shadow-sm border-1 surface-border overflow-hidden"
+      >
+        <div class="p-4">
+          <app-formulario-perinatologia
+            [solicitarDatos]="datosSolicitados()"
+            (datosAverificar)="llegaronAntecedentes($event)"
+          />
+        </div>
+      </section>
+
+      <!-- Órdenes Médicas Sidebar -->
+      <section
+        class="lg:col-span-1 surface-card rounded-xl shadow-sm border-1 surface-border h-screen overflow-hidden"
+      >
+        <div class="p-4 bg-primary">
+          <h2 class="font-semibold text-white m-0">
+            Órdenes Médicas
+            <p-tag
+              [value]="getTotalOrdersCount().toString()"
+              severity="secondary"
+              class="ml-2"
+            />
+          </h2>
+        </div>
+
+        <div class="p-4">
+          <ng-container *ngIf="getTotalOrdersCount() > 0; else noOrders">
+            <div
+              class="flex flex-col gap-4 h-[calc(100vh-300px)] overflow-y-auto"
+            >
+              <!-- Componente reutilizable para Tratamientos -->
+              <app-medical-order-section
+                title="Tratamientos"
+                icon="pi-heart"
+                [orders]="$any(categorizedOrders.treatments)"
+                severity="success"
+                borderColor="border-green-200"
+                emptyMessage="No hay tratamientos"
+                [showOptionsButton]="false"
+                (onDownload)="downloadPdf($event.type, $event.id)"
+                (onView)="openPdfViewer($event.type, $event.id)"
+              />
+
+              <!-- Componente reutilizable para Prescripciones -->
+              <app-medical-order-section
+                title="Prescripciones"
+                icon="pi-flask"
+                [orders]="$any(categorizedOrders.prescriptions)"
+                severity="info"
+                borderColor="border-purple-200"
+                emptyMessage="No hay prescripciones"
+                [showOptionsButton]="false"
+                (onDownload)="downloadPdf($event.type, $event.id)"
+                (onView)="openPdfViewer($event.type, $event.id)"
+              />
+
+              <!-- Componente reutilizable para Exámenes -->
+              <app-medical-order-section
+                title="Exámenes"
+                icon="pi-clipboard"
+                [orders]="$any(categorizedOrders.examinations)"
+                severity="danger"
+                borderColor="border-orange-200"
+                emptyMessage="No hay exámenes"
+                [showOptionsButton]="true"
+                (onDownload)="downloadPdf($event.type, $event.id)"
+                (onView)="openPdfViewer($event.type, $event.id)"
+                (onOptions)="OpcionesExamen($event.id)"
+              />
+            </div>
+          </ng-container>
+
+          <ng-template #noOrders>
+            <div class="py-6 flex flex-col items-center text-center">
+              <i class="pi pi-file text-6xl text-color-secondary mb-3"></i>
+              <p class="text-sm text-color-secondary">
+                No hay órdenes médicas asignadas
+              </p>
+            </div>
+          </ng-template>
+
+          <p-button
+            *ngIf="!selectedId"
+            (click)="isOpen = true"
+            icon="pi pi-plus"
+            label="Crear Nueva Orden"
+            class="w-full mt-4"
+          />
+        </div>
+      </section>
+    </div>
+  </div>
+  }
+
+  <!-- Dialog para Nueva Orden -->
+  <p-dialog
+    [(visible)]="isOpen"
+    [modal]="true"
+    [style]="{ width: '50vw' }"
+    [draggable]="false"
+    [resizable]="false"
+    styleClass="max-h-90vh"
+  >
+    <ng-template pTemplate="header">
+      <h2 class="font-semibold text-lg m-0">Nueva Orden Médica</h2>
+    </ng-template>
+  </p-dialog>
+</div>

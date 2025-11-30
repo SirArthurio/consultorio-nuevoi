@@ -1,0 +1,53 @@
+<div [formGroup]="form" class="p-fluid p-formgrid">
+  <div class="p-field p-col-12 p-md-4">
+    <label for="bloodPressure">Presión arterial</label>
+    <input id="bloodPressure" pInputText formControlName="bloodPressure" />
+  </div>
+
+  <div class="p-field p-col-12 p-md-4">
+    <label for="heartRate">Frecuencia cardíaca</label>
+    <p-inputNumber
+      inputId="heartRate"
+      formControlName="heartRate"
+      [mode]="'decimal'"
+      [min]="0"
+    ></p-inputNumber>
+  </div>
+
+  <div class="p-field p-col-12 p-md-4">
+    <label for="respiratoryRate">Frecuencia respiratoria</label>
+    <p-inputNumber
+      inputId="respiratoryRate"
+      formControlName="respiratoryRate"
+      [min]="0"
+    ></p-inputNumber>
+  </div>
+
+  <div class="p-field p-col-12 p-md-4">
+    <label for="weight">Peso (kg)</label>
+    <p-inputNumber
+      inputId="weight"
+      formControlName="weight"
+      [min]="0"
+    ></p-inputNumber>
+  </div>
+
+  <div class="p-field p-col-12 p-md-4">
+    <label for="height">Talla (cm)</label>
+    <p-inputNumber
+      inputId="height"
+      formControlName="height"
+      [min]="0"
+    ></p-inputNumber>
+  </div>
+
+  <div class="p-field p-col-12 p-md-4">
+    <label for="bodyMassIndex">IMC</label>
+    <p-inputNumber
+      inputId="bodyMassIndex"
+      formControlName="bodyMassIndex"
+      [readonly]="true"
+      [min]="0"
+    ></p-inputNumber>
+  </div>
+</div>
